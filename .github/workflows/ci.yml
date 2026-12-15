@@ -20,6 +20,13 @@ jobs:
 
       - name: Go Test
         run: go test -cover ./...
+
+      - name: Install GoSec
+        run: go install github.com/securego/gosec/v2/cmd/gosec@latest
+      
+      - name: GoSeC Check
+        run: gosec ./...
+
   style:
     name: Style
     runs-on: ubuntu-latest
